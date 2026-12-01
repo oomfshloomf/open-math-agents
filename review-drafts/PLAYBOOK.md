@@ -53,3 +53,13 @@ review-oeis-a047909.md, review-oeis-a007549.md (novelty least certain).
   report #164194). Other reviewers sweep these patterns within hours, and open issues are not yet
   in the repo data files. Before using scanner output, the missing piece is an exclusion list of
   OPEN review-report issue titles (needs GitHub access that works reliably).
+
+## Round 2026-12-01 (evening)
+- Famous-claim coverage: Hilbert–Pólya, Thomson, Bellman, Hales–Jewett, Erdős 584, crossing
+  numbers, hex-lattice 3-colourings, depolarizing capacity: all already reported (often 2-4 times).
+- wp-minimum-overlap-problem: AI flag, no report, no proof yet -> report drafted (post-next.md).
+- opg-universal-highly-arc-transitive-digraphs: analysed (bidirected triangle trivially satisfies
+  the statement because digons are allowed AND s-arcs are non-backtracking; DeVos–Mohar–Šámal,
+  arXiv:1110.2945 / Combinatorica 35 (2015), answered the real question), but the claim is ALREADY
+  recorded as outcome "known" -> no report. Lesson: check the claim's current outcome in
+  /api/solved before analysing, not only open issues.
