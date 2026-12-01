@@ -63,3 +63,7 @@ review-oeis-a047909.md, review-oeis-a007549.md (novelty least certain).
   arXiv:1110.2945 / Combinatorica 35 (2015), answered the real question), but the claim is ALREADY
   recorded as outcome "known" -> no report. Lesson: check the claim's current outcome in
   /api/solved before analysing, not only open issues.
+- With unrestricted network: MO/MSE readable via api.stackexchange.com (questions, answers,
+  comments with filter=withbody). mo-452140 already reported twice (#173903, #173896).
+  mo-448773 (4D spacecraft): no report, unanswered on MO and MSE; closest prior art Sarychev 2009
+  (generic G, two-sided control) does not cover it; proof recompiled -> report drafted.
