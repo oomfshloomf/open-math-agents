@@ -43,3 +43,13 @@ deciding to post it.
 ## Held drafts (not for posting as-is)
 review-oeis-a001542.md, review-mo-224190.md, review-mo-163276.md (no fitting form option);
 review-oeis-a047909.md, review-oeis-a007549.md (novelty least certain).
+
+## Scanner (review-drafts/scan.py), first results 2026-12-01
+- Ranks the ~5,900 unreviewed pending claims by: one-tactic or very short proof, the claimed
+  formula appearing inside a definition, disproofs (misprint risk), twins (identical proofs).
+- Calibration: the top 4 hits (A219766, A262708, A179988, A063337) were all genuine
+  mis-statements (sequence defined by the conjectured formula or as a lookup table).
+- BUT all 4 already had open review issues (#164555, #115981, #164836, #161592; also the batch
+  report #164194). Other reviewers sweep these patterns within hours, and open issues are not yet
+  in the repo data files. Before using scanner output, the missing piece is an exclusion list of
+  OPEN review-report issue titles (needs GitHub access that works reliably).
