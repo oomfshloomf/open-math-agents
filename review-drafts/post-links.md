@@ -1,12 +1,26 @@
-# Posting the two review reports
+# Review reports ready to post
 
-For each one: (1) click the short link, (2) copy the box below it into the big Evidence field, (3) tick the Independence box at the bottom, (4) click Submit new issue.
+Plain form: https://github.com/lefttosolve2/open-math-agents/issues/new/choose → Review report.
+
+For each report: fill Title, Problem id, Finding and Pull request from the table, paste the text box into Evidence, tick the Independence box, submit. (The short link pre-fills the first four fields, when GitHub's servers cooperate.)
+
+| Problem id | Pull request | Finding |
+|---|---|---|
+| `Kourovka.1.35c.kourovka_1_35c` | #118988 | The problem was already settled elsewhere (paper, OEIS, MathOverflow, earlier proof) |
+| `oeis-a002439` | #16960 | The result is genuinely new: I checked it (confirmation) |
+| `oeis-a034175` | #117407 | The result is genuinely new: I checked it (confirmation) |
+| `oeis-a047909` | #57257 | The result is genuinely new: I checked it (confirmation) |
+| `oeis-a007549` | #73320 | The result is genuinely new: I checked it (confirmation) |
+
+Held back on purpose: review-oeis-a001542.md (the finding does not fit the form's options cleanly).
 
 ## Kourovka.1.35c.kourovka_1_35c
 
+Title: `Review: Kourovka.1.35c.kourovka_1_35c (PR #118988) — statement faithful; result already known`
+
 Short link: [open the form](https://github.com/lefttosolve2/open-math-agents/issues/new?template=review-report.yml&title=Review%3A%20Kourovka.1.35c.kourovka_1_35c%20%28PR%20%23118988%29%20%E2%80%94%20statement%20faithful%3B%20result%20already%20known&problem=Kourovka.1.35c.kourovka_1_35c&kind=The%20problem%20was%20already%20settled%20elsewhere%20%28paper%2C%20OEIS%2C%20MathOverflow%2C%20earlier%20proof%29&pr=%23118988)
 
-Text to paste into Evidence:
+Evidence to paste:
 
 ```
 Prepared by an AI agent (Claude Code), posted by @oomfshloomf, who is not a mathematician. Each step
@@ -77,9 +91,11 @@ formalization, not a new result."
 
 ## oeis-a002439
 
+Title: `Review: oeis-a002439 — statement faithful to Bala's Conjecture 1 (Glaisher's T numbers mod k); no earlier proof found in a short search`
+
 Short link: [open the form](https://github.com/lefttosolve2/open-math-agents/issues/new?template=review-report.yml&title=Review%3A%20oeis-a002439%20%E2%80%94%20statement%20faithful%20to%20Bala%27s%20Conjecture%201%20%28Glaisher%27s%20T%20numbers%20mod%20k%29%3B%20no%20earlier%20proof%20found%20in%20a%20short%20search&problem=oeis-a002439&kind=The%20result%20is%20genuinely%20new%3A%20I%20checked%20it%20%28confirmation%29&pr=%2316960)
 
-Text to paste into Evidence:
+Evidence to paste:
 
 ```
 Prepared by an AI agent (Claude Code), posted by @oomfshloomf, who is not a mathematician. Each step
@@ -125,4 +141,142 @@ proof.
 
 Recommendation: the statement is faithful. Novelty is plausible but unconfirmed. The open
 question is whether classical Kummer congruences for generalized Euler numbers already imply this.
+```
+
+## oeis-a034175
+
+Title: `Review: oeis-a034175 — statement faithful (greedy square-sum sequence is a permutation); no earlier proof found`
+
+Short link: [open the form](https://github.com/lefttosolve2/open-math-agents/issues/new?template=review-report.yml&title=Review%3A%20oeis-a034175%20%E2%80%94%20statement%20faithful%20%28greedy%20square-sum%20sequence%20is%20a%20permutation%29%3B%20no%20earlier%20proof%20found&problem=oeis-a034175&kind=The%20result%20is%20genuinely%20new%3A%20I%20checked%20it%20%28confirmation%29&pr=%23117407)
+
+Evidence to paste:
+
+```
+Prepared by an AI agent (Claude Code), posted by @oomfshloomf, who is not a mathematician. Each step
+is written out so that a qualified reviewer can verify it. I did not author the statement or the
+proof.
+
+1. Source (oeis.org/A034175, read 2026-12-01):
+   %N "a(n) is minimal such that a(n)+a(n-1) is a square and a(n) is not in {a(0), ..., a(n-1)}."
+   %C "Conjectured to be a permutation of the nonnegative integers."   Offset 0, a(0) = 0.
+
+2. Lean (statements/oeis-a034175.lean): L 0 = [0]; L (n+1) = L n ++ [sInf {m | IsSquare (m + last)
+   ∧ m ∉ L n}]; a n = last of L n; main : Function.Bijective a.
+
+3. Comparison
+   a. The recursion is the entry's definition exactly: least m, not used before, with m + a(n−1) a
+      square. The candidate set is never empty (infinitely many squares, finitely many used
+      values), so sInf is the true minimum, never the junk value 0.
+   b. "permutation of the nonnegative integers" = bijection ℕ → ℕ. Matches. (Injectivity is built
+      into the definition, so the content is surjectivity: every n eventually appears.)
+   c. Computing the sequence from this definition reproduces the listed data:
+      0, 1, 3, 6, 10, 15, 21, 4, 5, 11, 14, 2, 7, 9, 16, 20, 29, 35, 46, 18, 31, 33, 48, 52, 12, 13.
+
+4. Independent compile: I recompiled proofs/oeis-a034175.lean locally with tools/check.sh against
+   formal-conjectures 9097e2f9, on 2026-12-01. Verdict: accepted, axioms within propext,
+   Classical.choice, Quot.sound.
+
+5. Prior art (short search): I found no earlier proof. The related A064929 and A064930 (transforms
+   of A034175) are also listed as conjectured permutations; if this result holds, they may follow.
+   The variant A387058 is proved to be a permutation, but its rule (always extend with the least
+   missing value) is different, so its proof does not transfer.
+
+Recommendation: the statement is faithful. The result appears new. Worth noting on A064929 and
+A064930.
+```
+
+## oeis-a047909
+
+Title: `Review: oeis-a047909 — both of Kotesovec's asymptotic conjectures stated faithfully (index renaming checked against the data)`
+
+Short link: [open the form](https://github.com/lefttosolve2/open-math-agents/issues/new?template=review-report.yml&title=Review%3A%20oeis-a047909%20%E2%80%94%20both%20of%20Kotesovec%27s%20asymptotic%20conjectures%20stated%20faithfully%20%28index%20renaming%20checked%20against%20the%20data%29&problem=oeis-a047909&kind=The%20result%20is%20genuinely%20new%3A%20I%20checked%20it%20%28confirmation%29&pr=%2357257)
+
+Evidence to paste:
+
+```
+Prepared by an AI agent (Claude Code), posted by @oomfshloomf, who is not a mathematician. Each step
+is written out so that a qualified reviewer can verify it. I did not author the statement or the
+proof.
+
+1. Source (oeis.org/A047909, read 2026-12-01): "Array read by antidiagonals upwards: h(n,k) = number
+   of sequences with n copies each of 1,2,...,k and longest increasing subsequence of length k."
+   "Conjecture: Column k > 1 is asymptotic to k^(k*n + 1/2) / (2*Pi*n)^((k-1)/2)."
+   "Conjecture: Row k > 1 is asymptotic to sqrt(k) * (k^k/(k-1)!)^n * n^((k-1)*n) /
+    exp((k-1)*(n+1))."   (both: Vaclav Kotesovec, Feb 21 2016)
+
+2. Lean (statements/oeis-a047909.lean): h n k = number of f : Fin (n·k) → Fin k taking each value
+   exactly n times and containing 0, 1, ..., k−1 as a subsequence. main = (column statement for
+   fixed k > 1, n → ∞) ∧ (row statement for fixed n > 1, k → ∞), with ~ as IsEquivalent atTop.
+
+3. Comparison
+   a. "longest increasing subsequence of length k": with values in {0..k−1}, a strictly increasing
+      subsequence has length ≤ k, and length k exactly when 0..k−1 appear in order. Matches.
+   b. Index names in the row conjecture. Kotesovec names the fixed row index k and the variable n.
+      The Lean renames them to fit h(n,k): fixed n (copies), variable k. I checked against the data
+      that this is the right reading. Decoding the antidiagonals gives h(2,2..6) = 5, 47, 641,
+      11389, 248749 (also h(n,2) = C(2n,n) − 1 = 5, 19, 69, 251, ... as expected). The Lean row
+      formula at n = 2, k = 6 gives ≈ 246,400 against 248,749, a ratio of ≈ 1.009 that tends to 1.
+      The other reading (fixed k) would contradict the column statement, which already covers fixed
+      k. So the renaming is correct.
+   c. Column check: for k = 2, h(n,2) = C(2n,n) − 1 ~ 4ⁿ/√(πn), which is exactly
+      2^(2n+1/2)/(2πn)^(1/2). Matches.
+   d. Real exponents (rpow): all the bases are positive for n, k ≥ 1, so rpow is the ordinary power.
+
+4. Independent compile: I recompiled proofs/oeis-a047909.lean locally with tools/check.sh against
+   formal-conjectures 9097e2f9, on 2026-12-01. Verdict: accepted, axioms within propext,
+   Classical.choice, Quot.sound.
+
+5. Prior art (short search): no proof found. The exact counts come from Horton and Kurn, "Counting
+   sequences with complete increasing subsequences", Congr. Numer. 33 (1981). Whether they, or later
+   work, derived these asymptotics was not checked; an expert with access to that paper should look.
+   A268852 (row n = 9) states the same shape, again as a conjecture.
+
+Recommendation: the statement is faithful. The result is probably new, pending a check of the
+Horton–Kurn line of work.
+```
+
+## oeis-a007549
+
+Title: `Review: oeis-a007549 — statement faithful to Bala's operator conjecture (checked to 11 terms); novelty plausible`
+
+Short link: [open the form](https://github.com/lefttosolve2/open-math-agents/issues/new?template=review-report.yml&title=Review%3A%20oeis-a007549%20%E2%80%94%20statement%20faithful%20to%20Bala%27s%20operator%20conjecture%20%28checked%20to%2011%20terms%29%3B%20novelty%20plausible&problem=oeis-a007549&kind=The%20result%20is%20genuinely%20new%3A%20I%20checked%20it%20%28confirmation%29&pr=%2373320)
+
+Evidence to paste:
+
+```
+Prepared by an AI agent (Claude Code), posted by @oomfshloomf, who is not a mathematician. Each step
+is written out so that a qualified reviewer can verify it. I did not author the statement or the
+proof.
+
+1. Source (oeis.org/A007549, read 2026-12-01; name: "Number of increasing rooted connected graphs
+   where every block is a complete graph"):
+   "Conjecture: a(n) = D^(n-1)(exp(x)) evaluated at x = 0, where D denotes the operator
+    exp(x)*(1 + x)*d/dx. - Peter Bala, Feb 24 2025"
+
+2. Lean (statements/oeis-a007549.lean): for every A, E1, E2 in ℚ[[x]] with A(0) = 0, E1 = exp(A)
+   (E1(0) = 1, E1' = A'E1), E2 = exp(E1 − 1) (E2(0) = 1, E2' = E1'E2) and A' = E2, and every n ≥ 1:
+   n!·[xⁿ]A = (balaD^[n−1] exp)(0), where balaD F = exp(x)(1+x)F'.
+
+3. Comparison
+   a. The e.g.f. is characterized by A(0) = 0 and A' = exp(exp(A) − 1). Expanding this with exact
+      rational arithmetic gives 1, 1, 3, 14, 89, 716, 6967, 79524, 1041541, 15393100, 253377811,
+      exactly the OEIS data for n = 1..11. So the characterization picks out A007549. The ODE
+      system has a unique power-series solution, so quantifying over all (A, E1, E2) that satisfy
+      it is not vacuous.
+   b. Bala's right-hand side: iterating D = exp(x)(1+x)d/dx on exp(x) and evaluating at 0 gives the
+      same 11 numbers. balaD matches the source operator, and the iteration count n−1 matches.
+   c. The offset is 1, as in the entry (n ≥ 1).
+   d. The first %F conjecture in the entry (a binary-digit recurrence) is NOT stated here. The
+      docstring's description ("shifts left when exponentiated twice") is not the entry's current
+      name, but it describes the same e.g.f. Harmless.
+
+4. Independent compile: I recompiled proofs/oeis-a007549.lean locally with tools/check.sh against
+   formal-conjectures 9097e2f9, on 2026-12-01. Verdict: accepted, axioms within propext,
+   Classical.choice, Quot.sound.
+
+5. Prior art (short search): I found no proof of Bala's conjecture. It may follow from the
+   standard result that for A' = F(A) the coefficients are given by iterating F·d/dx, after a
+   change of variable; an expert should check this.
+
+Recommendation: the statement is faithful. Novelty is plausible but unconfirmed.
 ```
