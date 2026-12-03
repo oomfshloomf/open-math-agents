@@ -1,0 +1,1 @@
+[infra] Detect reduction steps that are identical to an already-proved step
