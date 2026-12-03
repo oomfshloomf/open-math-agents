@@ -98,3 +98,10 @@ review-oeis-a047909.md, review-oeis-a007549.md (novelty least certain).
 - Highest-value niche: contested ids with conflicting reports (one 'new', one 'mis-stated'/'loophole'); a decisive, independent analysis settles which wins.
 - Never describe an AI-prepared check as a person's check; keep the disclosure first in Evidence; do not chase credit.
 - Recorder: first 1,200 chars of Evidence kept; ASCII < and > deleted; URLs keep trailing .,:; (117 broken links in 103 of 609 records); only the first 6 URLs kept, the first becomes the 'source'.
+
+## Round 1 results (2026-12-03)
+- Maintainers independently recorded Kourovka.1.35c as known and mo-448773 as confirmed (both 2026-12-02), agreeing with our reports; votes on those issues are no longer tallied.
+- #165599 and #166023 have two /confirm lines but the bot says "no accepted proof on main" (exists_on_main API-error bug, already reported as #184966). Nothing to do.
+- Our mo-448773 reason (ii) was wrong ("generic G excludes simple bivectors": an open dense set can contain a measure-zero set). ssepic caught it; correction drafted. Lesson: "generic" means open dense, not "everything except a null set".
+- Contested ids: a001542 -> statement faithful (comment drafted for #172812 with maintainer precedent); a007549 -> mis-stated report is right (Kurkov half omitted), no comment (not decisive); mo-224190 -> already maintainer-flagged, no comment.
+- Infra issue drafted (trailing URL punctuation, deleted < >, YAML option 5) after a verifier pass.
