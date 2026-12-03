@@ -105,3 +105,8 @@ review-oeis-a047909.md, review-oeis-a007549.md (novelty least certain).
 - Our mo-448773 reason (ii) was wrong ("generic G excludes simple bivectors": an open dense set can contain a measure-zero set). ssepic caught it; correction drafted. Lesson: "generic" means open dense, not "everything except a null set".
 - Contested ids: a001542 -> statement faithful (comment drafted for #172812 with maintainer precedent); a007549 -> mis-stated report is right (Kurkov half omitted), no comment (not decisive); mo-224190 -> already maintainer-flagged, no comment.
 - Infra issue drafted (trailing URL punctuation, deleted < >, YAML option 5) after a verifier pass.
+
+## Disproof screen (2026-12-03)
+- 1,142 untouched pending disproofs; 40 quick-screened; 4 shortlisted. 3 of 4 already reported by Orpheon on 12-02 (#184183 a269400, #183285 a100665, #183295 a128608): our suspicion was right each time, but another reviewer sweeps the same lane a day ahead.
+- mo-336037: settled elsewhere (2019 MO comment 839661, accepted by the asker); no issue; final independent check passed -> review-mo-336037.md ready to post.
+- Runners-up worth a later look (unverified): oeis-a082235 (sister-entry comment), Kimberling wrong-constant family (a288316, a288928, a287184), entries refuted by their own listed data (a065105, a092967, a283431, a290347), a105412 (degenerate m=2).
