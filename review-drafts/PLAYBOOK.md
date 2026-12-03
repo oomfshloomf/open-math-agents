@@ -67,3 +67,34 @@ review-oeis-a047909.md, review-oeis-a007549.md (novelty least certain).
   comments with filter=withbody). mo-452140 already reported twice (#173903, #173896).
   mo-448773 (4D spacecraft): no report, unanswered on MO and MSE; closest prior art Sarychev 2009
   (generic G, two-sided control) does not cover it; proof recompiled -> report drafted.
+
+## Bookkeeper checklist (from the 2026-12-02 study; run every item before handing over a report)
+- GATE 1. The id is the exact, case-sensitive catalogue id from lefttosolve.com/p/<id>: not a URL, not a .R<n>.H<k> step id, not several ids (#164419, #164194, #170197).
+- GATE 2. Pull main and /api/solved fresh. The outcome is 'pending' (for a 'genuinely new' check, proofs/<id>.lean must also be on main and the submitter must not be us). Any other outcome means no report, unless it is a deliberate maintainer-route report (playbook: opg-universal-highly-arc-transitive-digraphs was already 'known').
+- GATE 3. The id is absent from open_review.json confirmed/flagged/known, community_review.json flagged/known/checked, data/settled_elsewhere/*.json, data/settled_elsewhere.json and data/elsewhere_cleared.json. If it is in elsewhere_cleared.json, the evidence must differ from the rejected claim.
+- GATE 4. No issue, open or closed, labelled or not, names the id in its title or body. Check via the GitHub web issue search (WebFetch), not the search API (this session was not granted API access to the repo). Repeat shortly before posting. An error means unknown, which means wait.
+- GATE 5. The form option is chosen before writing, and the Finding is exactly one of the dropdown strings, picked by hand in the form. No reduction-step findings, and nothing outside the form's options (#162857).
+- FIDELITY 6. Map every quantifier, conjunct, hypothesis, type/universe (class vs Type), index or offset, and part number in `main` to a quoted source sentence. An unmapped clause means no 'settled elsewhere' and no 'genuinely new' (#165492 Cor 4.22 vs Rem 4.23; #138414; #120132; #114071).
+- FIDELITY 7. Read the whole source as it is now: question edits (SE /revisions), comments, retractions, the latest arXiv or Kourovka version (#175536, #170158, Kourovka v46 vs v50).
+- FIDELITY 8. Recompute every cited counterexample, formula or first terms from the LEAN definitions, not the paper's formula. Translate Mathlib conventions first: sSup ∅ = 0, ncard of an infinite set = 0, ℕ subtraction, x/0 = 0, tan(π/2) = 0, ⊔/⊓ on topologies, → and ↔ precedence (#114093, #169950, #161896, mo-163276).
+- DATES 9. Compare the source's date (SE creation_date, arXiv version date, repo commit date) with the PR's opened and merged times from GitHub, not with solved.json created_at. Twins: the earlier MERGE keeps its status (#166763, #115677).
+- PRIOR ART 10. The source is independent of this site (no PR, no fork of this repo, no gist importing OMAStatements) and checkable (not an off-GitHub module, a heuristic note, an uncertified Zenodo PDF or an unrefereed AI preprint) (#115443; elsewhere_cleared 6 + 7 of 25).
+- PRIOR ART 11. For 'genuinely new': search the source page's comments, later versions, the author's talks and repos, a GitHub code search before the PR date, and Mathlib. State the search scope in the report (#144591, #143967, #118786, #160252).
+- OPTION 12. The `polarity` in /api/solved matches what `main` asserts (#163893). Before calling something a loophole or degenerate case, test non-degenerate parameters (#179255, #111276). A refuted typo in a faithful source is not a loophole (#129615), and a build fault is not a mis-statement (#120885).
+- FORMAT 13. The title starts exactly 'Review: <id> — '. The body is made with the form (headings '### Problem or step id', '### Finding', '### Evidence').
+- FORMAT 14. Evidence: a one-line disclosure of about 100 characters first. The decisive finding and the primary https source (the FIRST URL) within the first ~900 characters. The PR link in the Evidence. At most 6 https URLs, each followed by a space or newline, never by . , : ; ). Parentheses in URLs encoded as %28/%29. No ASCII < or > (use ≤ ≥ or words). Lean quoted inline, not in fences. No '###' lines. Never '(AI reviewer' or 'Night audit'.
+- FORMAT 15. If the id already has a maintainer verdict, the bot will not record a vote: say in line 2 that the report is for a maintainer to decide. Do NOT pre-write any credit line; maintainers decide credit.
+- VOTES 16. No line we write, even quoted or inside a code fence, starts with /confirm or /object.
+- AFTER 17. Add a ledger row. Make no edits to the id, Finding or Evidence once anyone has voted (comment instead; close the issue to withdraw). After a 5xx while posting, search for the exact title before trying again. At most one follow-up comment per issue, and only with a new decisive fact.
+- VERIFY 18. A separate agent with fresh context re-checks the decisive claim and tries to refute it before handover (the person posting cannot vet the mathematics; lowering findings take effect at once).
+- PACE 19. Weekly posting budget of a few items; after any /object on our reports, pause that lane until it is understood.
+
+## Corrections and policy (study + critic)
+- Confirmations: on our issues only @hermitokatt counted at first; @jswiergo's /confirm starts counting about 2026-12-03 06:00 UTC (first merged PR must be ≥ 3 days old). No re-posting needed.
+- The garbled Finding text {"The result is genuinely new" => ...} is still classified correctly by tools/review_vote.py (cosmetic form bug only).
+- Reports on ids with a maintainer verdict (open_review.json) are refused by the vote bot. wp-minimum-overlap-problem: do not post (agrees with an AI flag on a statement with no proof).
+- Disproofs are mis-stated far more often than proofs (35.3% vs 5.6% counting only non-AI, non-Night-review verdicts). Do not rank submitters by defect rates built on unchecked AI flags.
+- Do not hunt 'genuinely new' checks; file one only when already fully done on a notable pending claim. Raise the evidence bar for lowering findings.
+- Highest-value niche: contested ids with conflicting reports (one 'new', one 'mis-stated'/'loophole'); a decisive, independent analysis settles which wins.
+- Never describe an AI-prepared check as a person's check; keep the disclosure first in Evidence; do not chase credit.
+- Recorder: first 1,200 chars of Evidence kept; ASCII < and > deleted; URLs keep trailing .,:; (117 broken links in 103 of 609 records); only the first 6 URLs kept, the first becomes the 'source'.
